@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 280px;
+      background: #0f0f14;
+      color: #e0e0f0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+    }
+    .header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid #2a2a3e;
+    }
+    .logo { font-size: 28px; margin-bottom: 4px; }
+    h1 { font-size: 16px; color: #a78bfa; letter-spacing: 1px; font-weight: 700; }
+    .subtitle { font-size: 11px; color: #64748b; margin-top: 2px; }
+    .body { padding: 14px; }
+    .status-box {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3e;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .status-box.active { border-color: #6366f155; color: #a78bfa; }
+    label { display: block; color: #94a3b8; font-size: 11px; margin: 8px 0 3px; }
+    select, input[type="password"] {
+      width: 100%;
+      background: #0f0f1a;
+      border: 1px solid #2a2a3e;
+      color: #e0e0f0;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+    select:focus, input:focus { outline: none; border-color: #6366f1; }
+    .btn {
+      width: 100%;
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: linear-gradient(135deg, #6366f1, #7c3aed); color: #fff; }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary { background: #1a1a2e; border: 1px solid #2a2a3e; color: #a78bfa; }
+    .btn-secondary:hover { background: #2a2a4e; }
+    .links { margin-top: 10px; text-align: center; font-size: 10px; }
+    .links a { color: #6366f1; text-decoration: none; margin: 0 5px; }
+    .links a:hover { text-decoration: underline; }
+    .tip {
+      background: #1a1a2e;
+      border-left: 3px solid #6366f1;
+      border-radius: 4px;
+      padding: 8px;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 10px;
+    }
+    .check-row { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 12px; color: #94a3b8; }
+    .check-row input { width: auto; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🥷</div>
+    <h1>QUIZ NINJA</h1>
+    <div class="subtitle">AI-powered quiz solver</div>
+  </div>
+  <div class="body">
+    <div class="status-box" id="status">Navigate to a Moodle quiz page to begin.</div>
+
+    <label>AI Provider:</label>
+    <select id="provider">
+      <option value="openrouter">OpenRouter (Gemini Flash)</option>
+      <option value="gemini">Google Gemini (Free)</option>
+      <option value="groq">Groq — Llama3 (Free)</option>
+    </select>
+
+    <label>API Key:</label>
+    <input type="password" id="apikey" placeholder="Paste your API key..." />
+
+    <div class="check-row">
+      <input type="checkbox" id="use-search" checked>
+      <span>Use web search to aid answers</span>
+    </div>
+    <div class="check-row">
+      <input type="checkbox" id="auto-submit">
+      <span>Auto-submit after filling</span>
+    </div>
+
+    <button class="btn btn-primary" id="save-btn">💾 Save Settings</button>
+    <button class="btn btn-secondary" id="open-panel-btn">🥷 Open Ninja Panel on Page</button>
+
+    <div class="links">
+      <a href="https://openrouter.ai/keys" target="_blank">OpenRouter Key</a> |
+      <a href="https://aistudio.google.com/app/apikey" target="_blank">Gemini Key</a> |
+      <a href="https://console.groq.com/keys" target="_blank">Groq Key</a>
+    </div>
+
+    <div class="tip">💡 Tip: The panel auto-appears on quiz pages. Get a free API key from any provider above (all have free tiers).</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
